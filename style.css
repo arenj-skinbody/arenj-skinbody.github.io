@@ -1021,6 +1021,12 @@ section[id] { scroll-margin-top: 72px; }
 @media (max-width: 780px) {
   .nav { display: none; }
   .brand-sub { display: none; }
+  .booking-grid .info-box dl { display: block; }
+  .booking-grid .info-box dl > div { padding: 15px 0; border-bottom: 1px solid var(--line-d); }
+  .booking-grid .info-box dl > div:nth-child(-n+2) { padding-top: 15px; }
+  .booking-grid .info-box dl > div:first-child { padding-top: 0; }
+  .booking-grid .info-box dl > div:nth-last-child(-n+2) { padding-bottom: 15px; border-bottom: 1px solid var(--line-d); }
+  .booking-grid .info-box dl > div:last-child { padding-bottom: 0; border-bottom: 0; }
   .brand-word { font-size: 17px; letter-spacing: .3em; }
   .header-inner { padding-top: 18px; padding-bottom: 18px; }
   .site-header.is-scrolled .header-inner { padding-top: 13px; padding-bottom: 13px; }
