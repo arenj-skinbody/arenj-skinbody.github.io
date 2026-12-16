@@ -1,6 +1,7 @@
 (function () {
   var toast = document.getElementById('toast');
   var toastTimer = null;
+  var allowCopy = false;
 
   function showToast(message) {
     if (!toast) return;
@@ -29,7 +30,9 @@
     document.body.appendChild(ta);
     ta.select();
     var ok = false;
+    allowCopy = true;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    allowCopy = false;
     document.body.removeChild(ta);
     showToast(ok ? '카카오톡 아이디 ' + text + ' 를 복사했습니다'
                  : '카카오톡에서 ' + text + ' 를 검색해 주세요');
@@ -40,6 +43,46 @@
       copyText(el.getAttribute('data-copy'));
     });
   });
+
+  // ---------- 복사·우클릭·드래그·이미지 저장 방지 ----------
+  // 클릭(문자·전화 링크, 카톡 복사 버튼, 네비게이션, 모든 버튼)은 건드리지 않는다.
+  function isTypingField(target) {
+    return !!(target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT'));
+  }
+
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener('dragstart', function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener('selectstart', function (e) {
+    if (isTypingField(e.target)) return;
+    e.preventDefault();
+  });
+
+  ['copy', 'cut'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      // momo_JJ 복사 버튼의 fallback(execCommand)만 통과시킨다.
+      if (allowCopy && isTypingField(e.target)) return;
+      e.preventDefault();
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    if (isTypingField(e.target)) return;
+    var code = e.code || '';
+    var key = (e.key || '').toLowerCase();
+    var blockedCodes = ['KeyC', 'KeyA', 'KeyU', 'KeyS', 'KeyP'];
+    var blockedKeys = ['c', 'a', 'u', 's', 'p'];
+    if (blockedCodes.indexOf(code) !== -1 || blockedKeys.indexOf(key) !== -1) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
 
   // 스크롤하면 히어로 위의 투명 헤더가 아이보리 배경으로 바뀐다.
   var header = document.querySelector('.site-header');
