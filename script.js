@@ -40,4 +40,14 @@
       copyText(el.getAttribute('data-copy'));
     });
   });
+
+  // 스크롤하면 히어로 위의 투명 헤더가 아이보리 배경으로 바뀐다.
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 32);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
 })();
