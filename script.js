@@ -1,4 +1,62 @@
 (function () {
+  // ---------- 유입 경로별 문자 예약 문구 자동 설정 (?src=ig|th|np|kk|gg) ----------
+  // 예: ?src=ig → "[인] 안녕하세요, 예약 문의드려요"
+  // 파라미터가 없으면 같은 탭(sessionStorage)에 저장된 유입 경로를 쓰고, 그것도 없으면 [홈].
+  var SMS_NUMBER = '01022247587';
+  var SRC_KEY = 'arenj_src';
+  var SRC_LABEL = { ig: '인', th: '스', np: '네', kk: '카', gg: '구' };
+  var DEFAULT_LABEL = '홈';
+
+  function hasSrcCode(code) {
+    return Object.prototype.hasOwnProperty.call(SRC_LABEL, code);
+  }
+
+  function readStoredSrc() {
+    try { return window.sessionStorage.getItem(SRC_KEY); } catch (e) { return null; }
+  }
+
+  function storeSrc(code) {
+    try { window.sessionStorage.setItem(SRC_KEY, code); } catch (e) { /* 저장 불가 환경 무시 */ }
+  }
+
+  function readQuerySrc() {
+    var search = window.location.search || '';
+    try {
+      if (typeof URLSearchParams !== 'undefined') {
+        var params = new URLSearchParams(search);
+        if (!params.has('src')) return null;
+        return params.get('src');
+      }
+    } catch (e) { /* fallback 사용 */ }
+    var m = search.match(/[?&]src=([^&]*)/);
+    if (!m) return null;
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
+  }
+
+  function resolveSrcCode() {
+    var raw = readQuerySrc();
+    if (raw !== null) {
+      // URL에 src가 있으면 그것이 우선. 인식하지 못한 값은 홈으로 처리한다.
+      var key = String(raw).trim().toLowerCase();
+      var code = hasSrcCode(key) ? key : '';
+      storeSrc(code);
+      return code;
+    }
+    var saved = readStoredSrc();
+    return (saved && hasSrcCode(saved)) ? saved : '';
+  }
+
+  function applySmsLinks() {
+    var code = resolveSrcCode();
+    var label = SRC_LABEL[code] || DEFAULT_LABEL;
+    var href = 'sms:' + SMS_NUMBER + '?body=' + encodeURIComponent('[' + label + '] 안녕하세요, 예약 문의드려요');
+    document.querySelectorAll('a[href^="sms:"]').forEach(function (a) {
+      a.setAttribute('href', href);
+    });
+  }
+
+  applySmsLinks();
+
   var toast = document.getElementById('toast');
   var toastTimer = null;
   var allowCopy = false;
