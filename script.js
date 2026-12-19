@@ -69,17 +69,17 @@
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
   }
 
-  function copyText(text) {
+  function copyText(text, okMessage, failMessage) {
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function () {
-        showToast('카카오톡 아이디 ' + text + ' 를 복사했습니다');
-      }).catch(function () { fallbackCopy(text); });
+        showToast(okMessage);
+      }).catch(function () { fallbackCopy(text, okMessage, failMessage); });
       return;
     }
-    fallbackCopy(text);
+    fallbackCopy(text, okMessage, failMessage);
   }
 
-  function fallbackCopy(text) {
+  function fallbackCopy(text, okMessage, failMessage) {
     var ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
@@ -92,13 +92,36 @@
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     allowCopy = false;
     document.body.removeChild(ta);
-    showToast(ok ? '카카오톡 아이디 ' + text + ' 를 복사했습니다'
-                 : '카카오톡에서 ' + text + ' 를 검색해 주세요');
+    showToast(ok ? okMessage : failMessage);
   }
 
   document.querySelectorAll('[data-copy]').forEach(function (el) {
     el.addEventListener('click', function () {
-      copyText(el.getAttribute('data-copy'));
+      var text = el.getAttribute('data-copy');
+      copyText(text,
+        '카카오톡 아이디 ' + text + ' 를 복사했습니다',
+        '카카오톡에서 ' + text + ' 를 검색해 주세요');
+    });
+  });
+
+  // ---------- 예약 양식 복사 버튼 ----------
+  // 문자(sms:) 링크와 같은 유입 경로 라벨([인]·[스]·[네]·[카]·[구]·[홈])을 붙여 3항목 양식을 만든다.
+  function buildBookingForm() {
+    var code = resolveSrcCode();
+    var label = SRC_LABEL[code] || DEFAULT_LABEL;
+    return [
+      '[' + label + '] 안녕하세요, 예약 문의드려요',
+      '• 희망 날짜/시간:',
+      '• 원하시는 코스/시간:',
+      '• 처음 방문 여부:'
+    ].join('\n');
+  }
+
+  document.querySelectorAll('[data-copy-form]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      copyText(buildBookingForm(),
+        '예약 양식을 복사했습니다. 문자나 카톡에 붙여넣어 보내주세요',
+        '예약 양식을 복사하지 못했습니다. 직접 적어 보내주세요');
     });
   });
 
