@@ -15,4 +15,10 @@
       <image:title>아렌제이스킨앤바디 관리실</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://arenj-skinbody.github.io/homecare/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
