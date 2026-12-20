@@ -195,7 +195,31 @@
 .hc-fee-lead strong { color: #F5ECDF; font-weight: 600; }
 .hc-fee dl { margin: 0; }
 
-/* 04 FAQ (예약 섹션과 분리된 독립 섹션) */
+/* 04 실제 후기 갤러리 */
+.hc-review { background: var(--cream); }
+.hc-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.8vw, 36px);
+  max-width: 980px;
+  margin: 0 auto;
+}
+.hc-review-card {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--ivory);
+  box-shadow: 0 12px 30px rgba(27, 20, 15, .07);
+  overflow: hidden;
+}
+.hc-review-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* 05 FAQ (예약 섹션과 분리된 독립 섹션) */
 .hc-faq-section { background: var(--ivory); }
 .hc-faq { margin-top: 0; padding-top: 0; border-top: 0; }
 .hc-faq .faq-list { max-width: 920px; margin-top: 0; }
@@ -273,6 +297,7 @@
   .hc-mood { grid-template-columns: minmax(0, 1fr); }
   .hc-mood-photo { min-height: 0; max-height: 340px; }
   .hc-guide-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .hc-review-grid { gap: 20px; }
   .hc-cta-inner { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }
 
@@ -283,6 +308,7 @@
   .page-homecare .hero-title { font-size: clamp(30px, 8.6vw, 40px); }
   .page-homecare .hero-sub { font-size: 14px; }
   .hc-mood-photo { max-height: 280px; }
+  .hc-review-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; gap: 20px; }
   .hc-faq .faq-list { margin-top: 0; }
   .hc-cta .copy-form-btn { height: 50px; }
   .footer-shop-line { margin-top: 28px; }
@@ -301,7 +327,8 @@
       <a href="#principles"><span>01</span>방문 원칙</a>
       <a href="#price"><span>02</span>코스·관리비</a>
       <a href="#guide"><span>03</span>출장비·진행</a>
-      <a href="#faq"><span>04</span>FAQ</a>
+      <a href="#review"><span>04</span>후기</a>
+      <a href="#faq"><span>05</span>FAQ</a>
     </nav>
     <a class="header-cta" href="sms:010-2224-7587">문자 예약</a>
   </div>
@@ -548,12 +575,42 @@
     </div>
   </section>
 
-  <!-- 04 FAQ -->
-  <section class="section hc-faq-section" id="faq">
+  <!-- 04 실제 후기 -->
+  <section class="section hc-review" id="review">
     <div class="wrap">
       <header class="sec-head">
         <div class="sec-label">
           <span class="sec-no">04</span>
+          <span class="sec-rule" aria-hidden="true"></span>
+          <span class="sec-en">Real Review</span>
+        </div>
+        <h2 class="h2">실제 다녀가신 분들의 후기</h2>
+        <p class="lead">처음 망설이셨던 분들이 남겨 주신 실제 네이버 방문 후기입니다.</p>
+      </header>
+
+      <div class="hc-review-grid">
+        <figure class="hc-review-card">
+          <img src="../images/hc-review-1.png" alt="문 열자마자 훈훈했고 나올 땐 여운이 남았어요 — 실제 방문 고객 후기" width="1080" height="1350" loading="lazy" draggable="false">
+        </figure>
+        <figure class="hc-review-card">
+          <img src="../images/hc-review-2.png" alt="원래 후기 안 남기는데 여긴 남기고 싶었어요 — 실제 방문 고객 후기" width="1080" height="1350" loading="lazy" draggable="false">
+        </figure>
+        <figure class="hc-review-card">
+          <img src="../images/hc-review-3.png" alt="가운도 수건도 뽀송뽀송하게 — 실제 방문 고객 후기" width="1080" height="1350" loading="lazy" draggable="false">
+        </figure>
+        <figure class="hc-review-card">
+          <img src="../images/hc-review-4.png" alt="압은 섬세하게, 풀림은 더 깊게 — 실제 방문 고객 후기" width="1080" height="1350" loading="lazy" draggable="false">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 FAQ -->
+  <section class="section hc-faq-section" id="faq">
+    <div class="wrap">
+      <header class="sec-head">
+        <div class="sec-label">
+          <span class="sec-no">05</span>
           <span class="sec-rule" aria-hidden="true"></span>
           <span class="sec-en">FAQ</span>
         </div>
@@ -608,7 +665,7 @@
     </div>
   </section>
 
-  <!-- 05 하단 CTA -->
+  <!-- 06 하단 CTA -->
   <section class="section hc-cta" id="booking">
     <div class="wrap">
       <div class="hc-cta-inner">
