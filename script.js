@@ -1,6 +1,7 @@
 (function () {
   // ---------- 유입 경로별 문자 예약 문구 자동 설정 (?src=ig|th|np|kk|gg) ----------
   // 예: ?src=ig → "[인] 안녕하세요, 예약 문의드려요"
+  // ?src=가 없어도 Instagram이 붙이는 ?utm_source=ig(instagram, ig_web_link_in_bio 등)는 ig로 인식한다.
   // 파라미터가 없으면 같은 탭(sessionStorage)에 저장된 유입 경로를 쓰고, 그것도 없으면 [홈].
   var SMS_NUMBER = '01022247587';
   var SRC_KEY = 'arenj_src';
@@ -33,6 +34,27 @@
     try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
   }
 
+  function readUtmSource() {
+    var search = window.location.search || '';
+    try {
+      if (typeof URLSearchParams !== 'undefined') {
+        return new URLSearchParams(search).get('utm_source');
+      }
+    } catch (e) { /* fallback 사용 */ }
+    var m = search.match(/[?&]utm_source=([^&]*)/);
+    if (!m) return null;
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
+  }
+
+  // Instagram이 링크에 자동으로 붙이는 utm_source만 'ig'로 매핑한다(대소문자 무관).
+  function mapUtmSource(raw) {
+    var v = String(raw).trim().toLowerCase();
+    if (!v) return '';
+    if (v === 'ig' || v === 'instagram') return 'ig';
+    if (v.indexOf('instagram') === 0 || v.indexOf('ig_') === 0 || v.indexOf('ig-') === 0) return 'ig';
+    return '';
+  }
+
   function resolveSrcCode() {
     var raw = readQuerySrc();
     if (raw !== null) {
@@ -41,6 +63,14 @@
       var code = hasSrcCode(key) ? key : '';
       storeSrc(code);
       return code;
+    }
+    var utm = readUtmSource();
+    if (utm !== null) {
+      var utmCode = mapUtmSource(utm);
+      if (utmCode) {
+        storeSrc(utmCode);
+        return utmCode;
+      }
     }
     var saved = readStoredSrc();
     return (saved && hasSrcCode(saved)) ? saved : '';
