@@ -966,6 +966,94 @@ section[id] { scroll-margin-top: 72px; }
 }
 .info-box dd { margin: 0; font-size: 14px; line-height: 1.8; color: rgba(240, 229, 212, .82); }
 
+
+/* ---------- 자주 묻는 질문 (예약 섹션 하단) ---------- */
+.faq {
+  --faq-no: 26px;
+  --faq-gap: clamp(12px, 1.4vw, 20px);
+  margin-top: clamp(54px, 6.4vw, 92px);
+  padding-top: clamp(28px, 3.4vw, 46px);
+  border-top: 1px solid var(--line-strong);
+}
+.faq-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 22px;
+}
+.faq-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.faq-list {
+  margin-top: clamp(18px, 2.2vw, 28px);
+  border-top: 1px solid var(--line-strong);
+}
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--faq-gap);
+  padding: 20px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.faq-q::-webkit-details-marker { display: none; }
+.faq-no {
+  flex: 0 0 auto;
+  min-width: var(--faq-no);
+  padding-top: 2px;
+  font-family: var(--serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.9;
+  color: var(--bronze);
+}
+.faq-q-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(15.5px, 1.3vw, 18px);
+  line-height: 1.65;
+  letter-spacing: -.005em;
+  color: var(--ink);
+  transition: color .2s ease;
+}
+.faq-q:hover .faq-q-text { color: var(--bronze); }
+.faq-mark {
+  position: relative;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 6px 0 0 4px;
+}
+.faq-mark::before, .faq-mark::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  background: var(--bronze);
+  transition: transform .25s ease, opacity .25s ease;
+}
+.faq-mark::before { width: 14px; height: 1px; transform: translate(-50%, -50%); }
+.faq-mark::after { width: 1px; height: 14px; transform: translate(-50%, -50%); }
+.faq-item[open] .faq-mark::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
+.faq-a {
+  padding: 0 30px 24px calc(var(--faq-no) + var(--faq-gap));
+}
+.faq-a p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--body);
+}
+
 /* ---------- 푸터 ---------- */
 .site-footer {
   padding: clamp(54px, 6.2vw, 86px) 0 30px;
@@ -1185,6 +1273,12 @@ section[id] { scroll-margin-top: 72px; }
   .price-name { font-size: 15.5px; }
   .price-time { min-width: 3em; padding: 1px 6px; font-size: 10.5px; }
   .price-amount { font-size: 15.5px; min-width: 0; }
+  .faq-q { gap: 10px; padding: 17px 0; }
+  .faq-no { min-width: 20px; padding-top: 1px; font-size: 10.5px; letter-spacing: .1em; }
+  .faq-q-text { font-size: 15.5px; line-height: 1.6; }
+  .faq-mark { margin-top: 5px; }
+  .faq-a { padding: 0 4px 20px 30px; }
+  .faq-a p { font-size: 14px; line-height: 1.9; }
   .info-box { padding: 26px 22px; }
   .footer-contact p { flex-direction: column; gap: 2px; }
   .footer-contact span { flex-basis: auto; line-height: 1.7; }
