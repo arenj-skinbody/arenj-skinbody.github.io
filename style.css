@@ -432,7 +432,7 @@ section[id] { scroll-margin-top: 72px; }
 
 .about-photos {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 1.6vw, 22px);
   margin: clamp(36px, 4.2vw, 58px) 0 0;
 }
@@ -581,8 +581,6 @@ section[id] { scroll-margin-top: 72px; }
 }
 .amenity-photos figure { margin: 0; overflow: hidden; background: rgba(60, 45, 30, .05); }
 .amenity-photos img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.amenity-photos .amenity-wide { grid-column: span 2; }
-.amenity-photos .amenity-wide img { aspect-ratio: 8 / 5; }
 
 /* ---------- 03 코스 · 가격 ---------- */
 .price { background: var(--espresso); color: var(--ivory); }
@@ -760,24 +758,8 @@ section[id] { scroll-margin-top: 72px; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.8vw, 22px);
 }
-.mood-card { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.mood-card { margin: 0; min-width: 0; }
 .mood-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.mood-card figcaption {
-  position: relative;
-  margin-top: 12px;
-  padding-left: 14px;
-  font-size: 12px;
-  letter-spacing: .03em;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.mood-card figcaption::before {
-  content: "";
-  position: absolute;
-  left: 0; top: .7em;
-  width: 8px; height: 1px;
-  background: var(--bronze);
-}
 
 /* ---------- 05 후기 ---------- */
 .review { background: var(--cream); }
@@ -1237,7 +1219,7 @@ section[id] { scroll-margin-top: 72px; }
 
 @media (max-width: 620px) {
   .amenity-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }
 
 @media (max-width: 560px) {
