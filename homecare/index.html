@@ -110,7 +110,7 @@
 .page-homecare .hero-media img { object-position: 50% 52%; }
 
 /* 01 방문 원칙 — 특징 3가지 */
-.hc-principles { background: var(--ivory); }
+.hc-principles { background: rgba(251, 248, 242, .24); }
 .hc-feature-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -173,11 +173,11 @@
 }
 
 /* 02 코스·관리비 — 출장비 안내 문구 강조 */
-.price-note li.hc-note-strong { color: rgba(240, 229, 212, .88); }
+.price-note li.hc-note-strong { color: var(--ink-2); }
 .price-note li.hc-note-strong::before { width: 8px; opacity: 1; }
 
 /* 03 출장비 & 예약 진행 */
-.hc-guide { background: var(--cream); }
+.hc-guide { background: rgba(236, 227, 210, .30); }
 .hc-guide .lead strong { color: var(--ink); font-weight: 600; }
 .hc-guide-grid {
   display: grid;
@@ -196,7 +196,8 @@
 .hc-fee dl { margin: 0; }
 
 /* 04 실제 후기 갤러리 */
-.hc-review { background: var(--cream); }
+/* 2026-12-23: 후기 뒤로 로고가 비치지 않게 깨끗한 한지(로고 없음) 불투명 배경 */
+.hc-review { background: #F6F2E9 url("../images/hanji-clean.jpg") center center / cover no-repeat; }
 .hc-review-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -207,7 +208,7 @@
 .hc-review-card {
   margin: 0;
   border: 1px solid var(--line-strong);
-  background: var(--ivory);
+  background: #FBF8F2;
   box-shadow: 0 12px 30px rgba(27, 20, 15, .07);
   overflow: hidden;
 }
@@ -220,7 +221,7 @@
 }
 
 /* 05 FAQ (예약 섹션과 분리된 독립 섹션) */
-.hc-faq-section { background: var(--ivory); }
+.hc-faq-section { background: rgba(251, 248, 242, .24); }
 .hc-faq { margin-top: 0; padding-top: 0; border-top: 0; }
 .hc-faq .faq-list { max-width: 920px; margin-top: 0; }
 
@@ -516,7 +517,6 @@
         <ul class="price-note">
           <li class="hc-note-strong">위 금액은 기본 관리비이며, 이동 거리에 따른 출장비가 별도 추가됩니다.</li>
           <li>모든 코스는 여성 전용으로 진행합니다.</li>
-          <li>표시 금액은 부가세(VAT) 미포함 금액입니다.</li>
           <li>예약금 입금 확인 후 예약이 확정됩니다.</li>
         </ul>
       </div>

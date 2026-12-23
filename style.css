@@ -47,6 +47,9 @@
   --line-strong: rgba(62, 45, 30, .28);
   --line-d: rgba(235, 220, 198, .15);
   --line-d-strong: rgba(235, 220, 198, .30);
+  --paper-base: #F3EFE6;
+  --paper-logo: url("./images/paper-logo-bg.jpg");
+  --paper-logo-sm: url("./images/paper-logo-bg-sm.jpg");
   --serif: "NanumMyeongjo", "Batang", serif;
   --sans: "Pretendard", -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
 }
@@ -67,11 +70,11 @@ body textarea, body input {
   user-select: text;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--paper-base); }
 
 body {
   margin: 0;
-  background: var(--ivory);
+  background: transparent;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
@@ -80,6 +83,19 @@ body {
   text-rendering: optimizeLegibility;
   word-break: keep-all;
   overflow-x: hidden;
+}
+
+/* 2026-12-23: 한지 질감 + 원본 ARENJ 로고 종이 배경 (화면에 고정된 한 장) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper-base) var(--paper-logo) center center / cover no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 780px) {
+  body::before { background-image: var(--paper-logo-sm); }
 }
 
 img {
@@ -193,7 +209,7 @@ section[id] { scroll-margin-top: 72px; }
 }
 .site-header.is-scrolled {
   color: var(--ink);
-  background: rgba(245, 240, 231, .92);
+  background: rgba(246, 242, 233, .88);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 var(--line);
@@ -405,7 +421,7 @@ section[id] { scroll-margin-top: 72px; }
 }
 
 /* ---------- 01 샵 소개 ---------- */
-.about { background: var(--ivory); }
+.about { background: rgba(251, 248, 242, .24); }
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
@@ -472,7 +488,7 @@ section[id] { scroll-margin-top: 72px; }
 .fact-text { display: block; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
 
 /* ---------- 02 케어 ---------- */
-.care { background: var(--cream); }
+.care { background: rgba(236, 227, 210, .30); }
 .care-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -583,11 +599,17 @@ section[id] { scroll-margin-top: 72px; }
 .amenity-photos img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
 /* ---------- 03 코스 · 가격 ---------- */
-.price { background: var(--espresso); color: var(--ivory); }
-.price .sec-no, .price .sec-en { color: var(--bronze-soft); }
-.price .sec-rule { background: var(--bronze-soft); }
-.price .h2 { color: #F5ECDF; }
-.price .lead { color: rgba(240, 229, 212, .66); }
+/* 03 코스·가격 — 2026-12-23 종이 배경 테마: 다크 에스프레소 → 한지 위 먹빛 텍스트 */
+.price {
+  background: rgba(251, 248, 242, .22);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.price .sec-no, .price .sec-en { color: var(--bronze); }
+.price .sec-rule { background: var(--bronze); }
+.price .h2 { color: var(--ink); }
+.price .lead { color: var(--body); }
 .price-table {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
@@ -600,14 +622,14 @@ section[id] { scroll-margin-top: 72px; }
 .price-group:nth-child(3) { grid-column: 2; grid-row: 2; }
 .price-group-head {
   padding-bottom: 18px;
-  border-bottom: 1px solid var(--line-d-strong);
+  border-bottom: 1px solid var(--line-strong);
 }
 .price-group-index {
   margin: 0;
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: .24em;
-  color: var(--bronze-soft);
+  color: var(--bronze);
 }
 .price-group-no {
   font-family: var(--serif);
@@ -621,15 +643,15 @@ section[id] { scroll-margin-top: 72px; }
   font-size: clamp(19px, 1.7vw, 24px);
   line-height: 1.45;
   letter-spacing: -.01em;
-  color: #F5ECDF;
+  color: var(--ink);
 }
 .price-group-lead {
   margin: 10px 0 0;
   font-size: 13px;
   line-height: 1.85;
-  color: rgba(240, 229, 212, .58);
+  color: var(--muted);
 }
-.price-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line-d); }
+.price-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
 .price-list li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -637,7 +659,7 @@ section[id] { scroll-margin-top: 72px; }
   column-gap: clamp(10px, 1.4vw, 20px);
   row-gap: 7px;
   padding: 17px 0;
-  border-top: 1px solid var(--line-d);
+  border-top: 1px solid var(--line);
 }
 .price-list li:first-child { border-top: 0; }
 .price-name {
@@ -646,13 +668,13 @@ section[id] { scroll-margin-top: 72px; }
   font-size: 17.5px;
   line-height: 1.5;
   letter-spacing: -.005em;
-  color: #F5ECDF;
+  color: var(--ink);
 }
 .price-time {
   display: inline-block;
   min-width: 3.4em;
   padding: 2px 8px;
-  border: 1px solid rgba(235, 220, 198, .26);
+  border: 1px solid rgba(158, 121, 80, .45);
   border-radius: 2px;
   font-size: 11px;
   font-weight: 500;
@@ -661,7 +683,8 @@ section[id] { scroll-margin-top: 72px; }
   text-align: center;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  color: var(--bronze-soft);
+  color: #8A6A42;
+  background: rgba(195, 165, 124, .12);
 }
 .price-amount {
   justify-self: end;
@@ -671,11 +694,11 @@ section[id] { scroll-margin-top: 72px; }
   font-weight: 600;
   letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
-  color: #F5ECDF;
+  color: var(--ink);
   white-space: nowrap;
 }
-.price-amount span { margin-left: 2px; font-size: 11.5px; font-weight: 400; color: rgba(240, 229, 212, .55); }
-.price-desc { grid-column: 1 / -1; margin: 0; font-size: 12.5px; line-height: 1.75; color: rgba(240, 229, 212, .54); }
+.price-amount span { margin-left: 2px; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.price-desc { grid-column: 1 / -1; margin: 0; font-size: 12.5px; line-height: 1.75; color: var(--muted); }
 .price-note {
   grid-column: 1 / -1;
   grid-row: 3;
@@ -687,10 +710,10 @@ section[id] { scroll-margin-top: 72px; }
   margin: 0;
   padding: 22px 0 0;
   list-style: none;
-  border-top: 1px solid var(--line-d);
+  border-top: 1px solid var(--line-strong);
   font-size: 12.5px;
   line-height: 2.05;
-  color: rgba(240, 229, 212, .5);
+  color: var(--muted);
 }
 .price-note li { position: relative; padding-left: 14px; }
 .price-note li::before {
@@ -698,12 +721,12 @@ section[id] { scroll-margin-top: 72px; }
   position: absolute;
   left: 0; top: 1.02em;
   width: 5px; height: 1px;
-  background: var(--bronze-soft);
+  background: var(--bronze);
   opacity: .8;
 }
 
 /* ---------- 04 공간 ---------- */
-.space { background: var(--ivory); }
+.space { background: rgba(251, 248, 242, .24); }
 .space-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
@@ -762,7 +785,8 @@ section[id] { scroll-margin-top: 72px; }
 .mood-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
 /* ---------- 05 후기 ---------- */
-.review { background: var(--cream); }
+/* 2026-12-23: 후기 글자 뒤로 로고가 비치지 않게 깨끗한 한지(로고 없음) 불투명 배경 */
+.review { background: #F6F2E9 url("./images/hanji-clean.jpg") center center / cover no-repeat; }
 .review-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -772,7 +796,9 @@ section[id] { scroll-margin-top: 72px; }
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding-top: 26px;
+  padding: 26px 24px 22px;
+  background: #FBF8F2;
+  border: 1px solid var(--line);
   border-top: 1px solid var(--line-strong);
 }
 .review-card blockquote {
@@ -817,7 +843,7 @@ section[id] { scroll-margin-top: 72px; }
 .link-arrow:hover { color: var(--bronze); border-color: var(--bronze); }
 
 /* ---------- 06 예약 ---------- */
-.booking { background: var(--ivory); }
+.booking { background: rgba(251, 248, 242, .24); }
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -831,6 +857,7 @@ section[id] { scroll-margin-top: 72px; }
   gap: 8px;
   padding: 30px clamp(18px, 2.2vw, 32px) 28px;
   text-align: left;
+  background: rgba(251, 248, 242, .42);
   border-right: 1px solid var(--line);
   transition: background .25s ease;
 }
@@ -843,7 +870,7 @@ section[id] { scroll-margin-top: 72px; }
   background: var(--bronze);
   transition: width .35s ease;
 }
-.contact-card:hover { background: var(--paper); }
+.contact-card:hover { background: rgba(251, 248, 242, .82); }
 .contact-card:hover::before { width: 100%; }
 .contact-label {
   font-size: 10.5px;
