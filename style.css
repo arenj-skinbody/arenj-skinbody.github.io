@@ -725,6 +725,86 @@ section[id] { scroll-margin-top: 72px; }
   opacity: .8;
 }
 
+/* 선물용 모바일 쿠폰 — 정식 코스 목록 옆이 아닌 아래 별도 카드(다크 브라운·골드) */
+.gift-coupon {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(36px, 4vw, 54px);
+  padding: clamp(28px, 3.4vw, 46px) clamp(24px, 3.4vw, 46px);
+  background: var(--espresso);
+  border: 1px solid rgba(195, 165, 124, .40);
+  color: var(--ivory);
+}
+.gift-coupon::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(195, 165, 124, .18);
+  pointer-events: none;
+}
+.gift-intro { align-self: center; }
+.gift-intro .eyebrow { margin: 0; color: var(--bronze-soft); }
+.gift-title {
+  margin: 12px 0 14px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  color: #F4EADA;
+}
+.gift-lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(240, 229, 212, .72);
+}
+.gift-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gift-tags li {
+  padding: 4px 12px;
+  border: 1px solid rgba(195, 165, 124, .45);
+  border-radius: 2px;
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  line-height: 1.6;
+  color: var(--bronze-soft);
+}
+.gift-info {
+  margin: 0;
+  border-top: 1px solid var(--line-d-strong);
+}
+.gift-info > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line-d);
+}
+.gift-info > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.gift-info dt {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--bronze-soft);
+}
+.gift-info dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: rgba(240, 229, 212, .84);
+}
+.gift-info dd strong { color: #F4EADA; font-weight: 600; }
+
 /* ---------- 04 공간 ---------- */
 .space { background: rgba(251, 248, 242, .24); }
 .space-grid {
@@ -1176,6 +1256,7 @@ section[id] { scroll-margin-top: 72px; }
     grid-column: 1; grid-row: auto;
   }
   .price-note { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: auto; }
+  .gift-coupon { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
 @media (max-width: 1180px) {
@@ -1285,6 +1366,11 @@ section[id] { scroll-margin-top: 72px; }
   .price-name { font-size: 15.5px; }
   .price-time { min-width: 3em; padding: 1px 6px; font-size: 10.5px; }
   .price-amount { font-size: 15.5px; min-width: 0; }
+  .gift-coupon { padding: 28px 22px 26px; }
+  .gift-coupon::before { inset: 6px; }
+  .gift-info > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 13px 0; }
+  .gift-info dt { letter-spacing: .1em; }
+  .gift-info dd { font-size: 13.5px; line-height: 1.8; }
   .faq-q { gap: 10px; padding: 17px 0; }
   .faq-no { min-width: 20px; padding-top: 1px; font-size: 10.5px; letter-spacing: .1em; }
   .faq-q-text { font-size: 15.5px; line-height: 1.6; }
