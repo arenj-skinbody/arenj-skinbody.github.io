@@ -113,6 +113,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
 
 :focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
+.nowrap { white-space: nowrap; }
 
 .wrap {
   max-width: 1180px;
@@ -361,6 +362,27 @@ section[id] { scroll-margin-top: 72px; }
 .btn-primary:hover .btn-arrow { transform: translateX(4px); }
 .btn-ghost { border: 1px solid rgba(233, 221, 200, .34); color: #F0E6D5; }
 .btn-ghost:hover { border-color: var(--bronze-soft); background: rgba(233, 221, 200, .06); transform: translateY(-2px); }
+/* 카톡 보조 표기 (규칙 18번: 문자 메인 + 카톡 보조) */
+.cta-sub { margin: 14px 0 0; }
+.copy-mini {
+  display: inline-block;
+  padding: 0 0 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color .2s ease, border-color .2s ease;
+}
+.copy-mini:hover { color: var(--bronze); border-color: var(--bronze); }
+.hero .copy-mini, .hc-cta .copy-mini {
+  color: rgba(237, 226, 206, .58);
+  border-bottom-color: rgba(235, 220, 198, .24);
+}
+.hero .copy-mini:hover, .hc-cta .copy-mini:hover {
+  color: var(--bronze-soft);
+  border-bottom-color: var(--bronze-soft);
+}
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
@@ -926,7 +948,7 @@ section[id] { scroll-margin-top: 72px; }
 .booking { background: rgba(251, 248, 242, .24); }
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
 }
@@ -972,6 +994,13 @@ section[id] { scroll-margin-top: 72px; }
   letter-spacing: .02em;
 }
 .contact-foot { font-size: 12.5px; color: var(--muted); }
+.contact-sub {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.contact-sub .copy-mini { font-size: 12px; }
 
 .booking-copy {
   display: flex;
@@ -1199,6 +1228,9 @@ section[id] { scroll-margin-top: 72px; }
   transition: border-color .2s ease, color .2s ease;
 }
 .footer-contact a:hover, .footer-contact .inline-copy:hover { color: var(--bronze-soft); border-color: var(--bronze-soft); }
+.footer-contact .footer-kakao { font-size: 11.5px; color: rgba(238, 226, 208, .45); }
+.footer-contact .footer-kakao .inline-copy { color: rgba(238, 226, 208, .62); }
+.footer-contact .footer-kakao .inline-copy:hover { color: var(--bronze-soft); border-color: var(--bronze-soft); }
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -1320,6 +1352,14 @@ section[id] { scroll-margin-top: 72px; }
   }
   .mbtn-primary { background: #E9DDC8; color: var(--espresso); }
   .mbtn-ghost { border: 1px solid rgba(233, 221, 200, .34); color: #F0E6D5; }
+  .mbtn.mbtn-sub {
+    flex: 0 0 auto;
+    padding: 0 13px;
+    border: 1px solid rgba(233, 221, 200, .22);
+    color: rgba(240, 230, 213, .68);
+    font-size: 11.5px;
+    letter-spacing: .02em;
+  }
   .toast { bottom: 88px; }
   .br-d { display: none; }
   .hero-caption { display: none; }
